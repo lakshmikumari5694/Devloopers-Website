@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devloopers | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: block;
+            color: #f1f5f9;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 18px;
+            overflow-y: auto;
+        }
+
+        .sidebar .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .college {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .sidebar a,
+        .sidebar button.side-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 12px 14px;
+            margin: 4px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active,
+        .sidebar button.side-link:hover {
+            background: #164e73;
+            color: var(--primary);
+        }
+
+        .sidebar .side-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 14px 0;
+        }
+
+        .dash-main {
+            margin-left: 245px;
+            padding: 26px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search {
+            padding: 11px 15px;
+            width: 320px;
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: var(--bg-card);
+            color: white;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: var(--primary);
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #123b60, #172554);
+            border: 1px solid #1e4b7a;
+            padding: 34px;
+            border-radius: 15px;
+            margin-bottom: 24px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+            font-size: clamp(24px, 3vw, 32px);
+        }
+
+        .welcome p {
+            color: #bfdbfe;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .stats .card h2 {
+            font-size: 32px;
+        }
+
+        .stats .card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+
+        .event {
+            padding: 16px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .event:last-child {
+            border-bottom: none;
+        }
+
+        .event h3 {
+            margin-bottom: 6px;
+        }
+
+        .event p {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .activity {
+            padding: 14px 0;
+            border-bottom: 1px solid #334155;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .quick-links {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .quick-links a,
+        .quick-links button {
+            text-decoration: none;
+            color: var(--primary);
+            padding: 14px 10px;
+            background: #1e293b;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .quick-links a:hover,
+        .quick-links button:hover {
+            border-color: var(--primary);
+            background: #163651;
+        }
+
+        .profile {
+            margin-top: 22px;
+            padding: 22px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .profile p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .dash-footer {
+            margin-top: auto;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .dash-footer p + p {
+            margin-top: 4px;
+        }
+
+        .cert-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--bg-dark);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 960px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .dash-main {
+                margin-left: 0;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo">&lt;/&gt; DEVLOOPERS</a>
+        <div class="college">YSM College, Ranchi</div>
+
+        <a href="dashboard.html" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="events.html"><i class="fa-solid fa-calendar-days"></i> All Events</a>
+        <a href="projects.html"><i class="fa-solid fa-rocket"></i> Projects</a>
+        <a href="placements.html"><i class="fa-solid fa-graduation-cap"></i> Placements</a>
+        <button class="side-link" onclick="openCertModal()"><i class="fa-solid fa-award"></i> Certificates</button>
+        <button class="side-link" onclick="openProfileModal()"><i class="fa-solid fa-user"></i> Profile &amp; Settings</button>
+
+        <div class="side-divider"></div>
+
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home Website</a>
+        <a href="members.html"><i class="fa-solid fa-users"></i> Team</a>
+        <a href="journey.html"><i class="fa-solid fa-route"></i> Our Journey</a>
+        <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+        <a href="join.html"><i class="fa-solid fa-user-plus"></i> Join Club</a>
+        <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Exit Dashboard</a>
+    </aside>
+
+    <main class="dash-main">
+        <div class="topbar">
+            <input class="search" id="dashboardSearch" type="search" placeholder="Search events, topics...">
+            <div class="topbar-user">
+                <span title="Notifications"><i class="fa-solid fa-bell" style="color:var(--primary);"></i></span>
+                <span id="topbarUserName">👤 User</span>
+            </div>
+        </div>
+
+        <section class="welcome">
+            <h1 id="welcomeHeading">Welcome Back, User!</h1>
+            <p>Keep coding, keep learning with The Devloopers.</p>
+            <a href="events.html" class="btn">Explore &amp; Register Events →</a>
+        </section>
+
+        <section class="stats">
+            <div class="card">
+                <h2 id="statUpcoming">03</h2>
+                <p>Upcoming Events</p>
+            </div>
+            <div class="card">
+                <h2 id="statRegistered">01</h2>
+                <p>Events Registered</p>
+            </div>
+            <div class="card">
+                <h2 id="statPoints">150</h2>
+                <p>Club Points</p>
+            </div>
+            <div class="card">
+                <h2>01</h2>
+                <p>Certificates Earned</p>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="card">
+                <h2>Upcoming Events</h2>
+                <div id="upcomingList">
+                    <div class="event" data-date="2026-12-25" data-search="tech talk series ai future seminar">
+                        <h3>Tech Talk Series</h3>
+                        <p>📅 25 Dec 2026 • Expert session on the Future of AI.</p>
+                        <a href="events.html" class="btn">Register Now</a>
+                    </div>
+                    <div class="event" data-date="2026-12-30" data-search="robo fiesta robotics open arena">
+                        <h3>Robo Fiesta</h3>
+                        <p>📅 30 Dec 2026 • Robotics event for young innovators.</p>
+                        <a href="events.html" class="btn">Register Now</a>
+                    </div>
+                    <div class="event" data-date="2027-03-15" data-search="technova flagship coding hackathon workshop">
+                        <h3>TechNova 2.0</h3>
+                        <p>📅 15 Mar 2027 • Flagship technical fest with coding, talks &amp; workshops.</p>
+                        <a href="event-showcase.html" class="btn">View &amp; Register</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Recent Activity</h2>
+                <div id="activityFeed"></div>
+
+                <h2 style="margin-top:26px;">Quick Links</h2>
+                <div class="quick-links">
+                    <a href="events.html">Register Events</a>
+                    <a href="projects.html">View Projects</a>
+                    <button type="button" onclick="openCertModal()">Certificates</button>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile">
+            <div>
+                <h2 id="profileNameDisplay">User Member</h2>
+                <p id="profileMetaDisplay">Club Member • YSM College, Ranchi</p>
+            </div>
+            <button class="btn btn-outline" onclick="openProfileModal()">Edit Profile</button>
+        </section>
+
+        <footer class="dash-footer">
+            <p>© 2026 The Devloopers | YSM College, Ranchi</p>
+            <p>Code • Innovate • Grow</p>
+        </footer>
+    </main>
+
+    <!-- Certificates Modal -->
+    <div class="modal-backdrop" id="certModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+            <h2>Your Certificates</h2>
+            <p class="modal-subtitle">Earned certificates from club events &amp; workshops.</p>
+            <div class="cert-item">
+                <div>
+                    <strong>Coding Workshop 2026</strong><br>
+                    <small style="color:var(--text-muted);">Issued: Sep 2026</small>
+                </div>
+                <button class="btn" style="padding:8px 14px;font-size:13px;" onclick="window.Devloopers.showToast('Certificate download will connect once backend is added.')">Download</button>
+            </div>
+            <button class="btn btn-outline" data-close-modal style="width:100%;margin-top:8px;">Close</button>
+        </div>
+    </div>
+
+    <!-- Profile / Settings Modal -->
+    <div class="modal-backdrop" id="profileModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+            <h2>Profile &amp; Settings</h2>
+            <p class="modal-subtitle">Changes are saved locally in your browser.</p>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="profName">Display Name</label>
+                    <input type="text" id="profName" required>
+                </div>
+                <div class="form-group">
+                    <label for="profRole">Role / Track</label>
+                    <input type="text" id="profRole" required>
+                </div>
+                <div class="form-group">
+                    <label for="profEmail">Email</label>
+                    <input type="email" id="profEmail" required>
+                </div>
+                <button type="submit" class="btn" style="width:100%;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function renderDashboard() {
+            const member = window.Devloopers.getMember();
+            document.getElementById('topbarUserName').textContent = '👤 ' + member.name;
+            document.getElementById('welcomeHeading').textContent = 'Welcome Back, ' + member.name + '!';
+            document.getElementById('profileNameDisplay').textContent = member.name;
+            document.getElementById('profileMetaDisplay').textContent = member.role + ' • ' + member.college + ' • ' + member.email;
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            let upcomingCount = 0;
+            document.querySelectorAll('#upcomingList .event[data-date]').forEach(ev => {
+                const [y, m, d] = ev.dataset.date.split('-').map(Number);
+                if (new Date(y, m - 1, d) >= today) upcomingCount++;
+                else ev.style.display = 'none';
+            });
+            document.getElementById('statUpcoming').textContent = String(upcomingCount).padStart(2, '0');
+
+            const regs = window.Devloopers.getRegistrations();
+            const count = regs.length;
+            document.getElementById('statRegistered').textContent = String(count).padStart(2, '0');
+            document.getElementById('statPoints').textContent = String(100 + count * 50);
+
+            const feed = document.getElementById('activityFeed');
+            feed.innerHTML = '';
+            regs.slice(0, 4).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'activity';
+                div.textContent = '● You registered for ' + item.event + '.';
+                feed.appendChild(div);
+            });
+            const joined = document.createElement('div');
+            joined.className = 'activity';
+            joined.textContent = '● You joined The Devloopers.';
+            feed.appendChild(joined);
+        }
+
+        function openCertModal() {
+            document.getElementById('certModal').classList.add('open');
+        }
+
+        function openProfileModal() {
+            const member = window.Devloopers.getMember();
+            document.getElementById('profName').value = member.name;
+            document.getElementById('profRole').value = member.role;
+            document.getElementById('profEmail').value = member.email;
+            document.getElementById('profileModal').classList.add('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDashboard();
+
+            document.getElementById('profileForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                window.Devloopers.saveMember({
+                    name: document.getElementById('profName').value.trim(),
+                    role: document.getElementById('profRole').value.trim(),
+                    email: document.getElementById('profEmail').value.trim(),
+                    college: 'YSM College, Ranchi'
+                });
+                document.getElementById('profileModal').classList.remove('open');
+                renderDashboard();
+                window.Devloopers.showToast('Profile updated!');
+            });
+
+            document.getElementById('dashboardSearch').addEventListener('input', (e) => {
+                const q = e.target.value.toLowerCase().trim();
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                document.querySelectorAll('#upcomingList .event').forEach(el => {
+                    const [y, m, d] = (el.dataset.date || '2099-12-31').split('-').map(Number);
+                    const isUpcoming = new Date(y, m - 1, d) >= today;
+                    const text = (el.textContent + ' ' + el.dataset.search).toLowerCase();
+                    el.style.display = (isUpcoming && text.includes(q)) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

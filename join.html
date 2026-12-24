@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join The Devloopers | Membership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 60px 20px 30px;
+            background: radial-gradient(circle at center, #153b60, #081426 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 44px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: auto;
+        }
+
+        .join-wrap {
+            max-width: 680px;
+            margin: 30px auto 65px;
+            padding: 0 20px;
+        }
+
+        .join-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .join-card h2 {
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .join-card > p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>JOIN <span>THE DEVLOOPERS</span></h1>
+            <p>Code. Connect. Create. Fill out the form below to become a part of YSM College's developer community.</p>
+        </section>
+
+        <div class="join-wrap">
+            <div class="join-card">
+                <h2>Membership Application</h2>
+                <p>Open to beginners and experienced developers alike.</p>
+
+                <form id="joinForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jName">Full Name</label>
+                            <input type="text" id="jName" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="jEmail">Email Address</label>
+                            <input type="email" id="jEmail" required placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jCourse">Course &amp; Semester</label>
+                            <input type="text" id="jCourse" required placeholder="e.g. BCA Sem 2">
+                        </div>
+                        <div class="form-group">
+                            <label for="jInterest">Primary Interest</label>
+                            <select id="jInterest">
+                                <option value="Web Development">Web Development</option>
+                                <option value="AI / ML">AI / ML</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                                <option value="Mobile Development">Mobile Development</option>
+                                <option value="UI / UX Design">UI / UX Design</option>
+                                <option value="Event Management & Media">Event Management &amp; Media</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jGithub">GitHub / LinkedIn URL (Optional)</label>
+                        <input type="url" id="jGithub" placeholder="https://github.com/username">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jReason">Why do you want to join The Devloopers?</label>
+                        <textarea id="jReason" required placeholder="Tell us about your interests or what you'd like to build..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width:100%;">Submit Application →</button>
+                </form>
+
+                <div class="alert-success" id="joinSuccess">
+                    Welcome aboard! Your application has been saved and your profile name has been updated in the <a href="dashboard.html" style="color:#7dd3fc;font-weight:600;">Dashboard →</a>.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>The Devloopers</span> | YSM College, Ranchi</p>
+        <p>Code • Innovate • Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('joinForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('jName').value.trim();
+            const email = document.getElementById('jEmail').value.trim();
+            const interest = document.getElementById('jInterest').value;
+
+            const apps = window.Devloopers.readJSON(window.Devloopers.STORAGE_KEYS.applications, []);
+            apps.unshift({
+                name,
+                email,
+                course: document.getElementById('jCourse').value.trim(),
+                interest,
+                github: document.getElementById('jGithub').value.trim(),
+                reason: document.getElementById('jReason').value.trim(),
+                date: new Date().toISOString()
+            });
+            window.Devloopers.writeJSON(window.Devloopers.STORAGE_KEYS.applications, apps);
+
+            // Sync member profile with Dashboard
+            window.Devloopers.saveMember({
+                name,
+                role: interest + ' Track',
+                email,
+                college: 'YSM College, Ranchi'
+            });
+
+            e.target.reset();
+            document.getElementById('joinSuccess').classList.add('show');
+            window.Devloopers.showToast('Application submitted! Dashboard profile updated.');
+        });
+    </script>
+</body>
+</html>

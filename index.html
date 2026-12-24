@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Devloopers | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 85px 20px 65px;
+            background: radial-gradient(circle at center, #153b60, #081426 70%);
+        }
+
+        .hero .symbol {
+            font-size: 86px;
+            color: var(--primary);
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin: 50px 0 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 15px;
+        }
+
+        .projects {
+            max-width: 1120px;
+            margin: auto;
+            padding: 10px 20px 45px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 12px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.18);
+        }
+
+        .project-card .icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .project-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+
+        .numbers {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            padding: 50px 15px;
+            text-align: center;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        .numbers h2 {
+            color: var(--primary);
+            font-size: 38px;
+            margin-bottom: 4px;
+        }
+
+        .numbers p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .quick-explore {
+            max-width: 1120px;
+            margin: 50px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .explore-box {
+            background: linear-gradient(145deg, #112b44, #0d1c30);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 26px;
+            text-align: center;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .explore-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .explore-box i {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .explore-box h3 {
+            margin-bottom: 8px;
+        }
+
+        .explore-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 850px) {
+            .projects,
+            .quick-explore {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .numbers {
+                gap: 55px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .projects,
+            .quick-explore {
+                grid-template-columns: 1fr;
+            }
+            .numbers {
+                flex-wrap: wrap;
+                gap: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="symbol">&lt;/&gt;</div>
+            <h1>THE <span>DEVLOOPERS</span></h1>
+            <p>Driven by Code, Powered by Passion!!</p>
+            <div class="hero-actions">
+                <a href="events.html" class="btn">Explore Events →</a>
+                <a href="join.html" class="btn btn-outline">Join The Club</a>
+            </div>
+        </section>
+
+        <h2 class="section-title">Explore Our Initiatives</h2>
+        <p class="section-subtitle">Click any initiative to see full details, tracks, and how to participate.</p>
+
+        <section class="projects">
+            <div class="project-card">
+                <div class="icon">💻</div>
+                <h3>DEVBOOT</h3>
+                <p>Where beginners transform into developers through guided bootcamps.</p>
+                <a href="projects.html#devboot">Read More →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon">📚</div>
+                <h3>THE STACK MATRIX</h3>
+                <p>Explore, learn and build your technical skills across modern stacks.</p>
+                <a href="projects.html#stack-matrix">Read More →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon">⌨️</div>
+                <h3>CODE CLASH</h3>
+                <p>Challenge your coding skills in competitive contests and win rewards.</p>
+                <a href="projects.html#code-clash">Read More →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon">🚀</div>
+                <h3>PROJECT LAUNCHPAD</h3>
+                <p>Turning innovative student ideas into real, deployed software.</p>
+                <a href="projects.html#launchpad">Read More →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon">👥</div>
+                <h3>MASTERMIND SPOTLIGHT</h3>
+                <p>Tech talks, peer discussions, mentorship, and career growth.</p>
+                <a href="projects.html#mastermind">Read More →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="icon">🌐</div>
+                <h3>OPEN SOURCE GRID</h3>
+                <p>Collaborate, contribute to open source, and create lasting impact.</p>
+                <a href="projects.html#open-source">Read More →</a>
+            </div>
+        </section>
+
+        <section class="numbers">
+            <div>
+                <h2>50+</h2>
+                <p>Developers</p>
+            </div>
+            <div>
+                <h2>20+</h2>
+                <p>Projects</p>
+            </div>
+            <div>
+                <h2>10+</h2>
+                <p>Events</p>
+            </div>
+        </section>
+
+        <section class="quick-explore">
+            <div class="explore-box">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Placement Prep</h3>
+                <p>Curated resources for DSA, AI/ML, Web Dev, Cloud &amp; System Design.</p>
+                <a href="placements.html" class="btn btn-outline">View Resources</a>
+            </div>
+
+            <div class="explore-box">
+                <i class="fa-solid fa-users"></i>
+                <h3>Meet Our Team</h3>
+                <p>Get to know the core, development, and creative members behind the club.</p>
+                <a href="members.html" class="btn btn-outline">View Members</a>
+            </div>
+
+            <div class="explore-box">
+                <i class="fa-solid fa-route"></i>
+                <h3>Our Journey</h3>
+                <p>See our milestones, values, and where The Devloopers is headed next.</p>
+                <a href="journey.html" class="btn btn-outline">Read Story</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>The Devloopers</span> | YSM College, Ranchi</p>
+        <p>Code • Innovate • Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

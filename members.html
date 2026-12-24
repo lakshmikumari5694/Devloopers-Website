@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Members | The Devloopers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #07111f;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+            background: radial-gradient(circle at center, #123453, #07111f 70%);
+        }
+
+        .hero .small {
+            color: var(--primary);
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 48px);
+            margin: 15px 0;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: #91a9c0;
+            font-size: 15px;
+        }
+
+        .symbols {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 30px 0 10px;
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        .symbols i {
+            padding: 15px;
+            border: 1px solid #245477;
+            border-radius: 12px;
+            background: #10263d;
+        }
+
+        .team-section {
+            padding: 35px 7% 60px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        .section-heading span {
+            color: var(--primary);
+        }
+
+        .members {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .member {
+            position: relative;
+            text-align: center;
+            padding: 30px 15px;
+            border: 1px solid var(--border-strong);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #112b44, #091827);
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .member:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.2);
+        }
+
+        .member::before {
+            content: "</>";
+            position: absolute;
+            font-size: 75px;
+            color: rgba(56, 189, 248, 0.05);
+            top: 5px;
+            right: 8px;
+            font-weight: bold;
+        }
+
+        .profile {
+            width: 105px;
+            height: 105px;
+            margin: auto;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            background: #183a57;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            color: #7dd3fc;
+            overflow: hidden;
+        }
+
+        .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member h3 {
+            margin-top: 17px;
+            font-size: 18px;
+        }
+
+        .member .role {
+            color: var(--primary);
+            font-size: 13px;
+            margin: 7px 0 15px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .socials a {
+            color: #9cc7e3;
+            font-size: 17px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .socials a:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .team-label {
+            margin: 55px 0 25px;
+            text-align: center;
+            color: #7dd3fc;
+            letter-spacing: 3px;
+            font-size: 16px;
+        }
+
+        .team-label::before,
+        .team-label::after {
+            content: " ━━━━━━ ";
+            color: #245477;
+        }
+
+        .join {
+            margin: 10px 7% 60px;
+            padding: 38px 20px;
+            text-align: center;
+            border: 1px solid #245477;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #102b45, #0b1929);
+        }
+
+        .join h2 {
+            color: #7dd3fc;
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 850px) {
+            .members {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .members {
+                grid-template-columns: 1fr;
+            }
+            .symbols {
+                gap: 12px;
+            }
+            .team-label::before,
+            .team-label::after {
+                content: " ━━ ";
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html" class="active">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="small">// THE MINDS BEHIND THE CODE</div>
+            <h1>MEET THE <span>TEAM</span></h1>
+            <p>One Team. Infinite Ideas. Endless Possibilities.</p>
+            <div class="symbols">
+                <i class="fa-solid fa-code"></i>
+                <i class="fa-solid fa-brain"></i>
+                <i class="fa-solid fa-microchip"></i>
+                <i class="fa-solid fa-laptop-code"></i>
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="section-heading">
+                <h2>OUR <span>CORE TEAM</span></h2>
+            </div>
+
+            <div class="members">
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">President</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="projects.html" title="Projects / GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">Vice President</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="projects.html" title="Projects / GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">Technical Head</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="projects.html" title="Projects / GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-label">DEVELOPMENT TEAM</div>
+
+            <div class="members">
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-code"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">Web Developer</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="projects.html" title="Projects / GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">AI / ML Developer</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="projects.html" title="Projects / GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">Cybersecurity</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="projects.html" title="Projects / GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-label">CREATIVE &amp; MANAGEMENT TEAM</div>
+
+            <div class="members">
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">UI / UX Designer</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="contact.html" title="Instagram / Social"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">Event Coordinator</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="contact.html" title="Instagram / Social"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="profile"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3>Member Name</h3>
+                    <div class="role">Content &amp; Media</div>
+                    <div class="socials">
+                        <a href="contact.html" title="LinkedIn / Contact"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="contact.html" title="Instagram / Social"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="join">
+            <h2>&lt;/&gt; CODE. CONNECT. CREATE.</h2>
+            <a href="join.html" class="btn">Join The Devloopers →</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>THE DEVLOOPERS</span> | YSM College, Ranchi</p>
+        <p>&lt;/&gt; Code • Innovate • Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

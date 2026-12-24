@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devloopers | Placement Preparation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 60px 15px 35px;
+            background: radial-gradient(circle at center, #153b60, #081426 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .resources {
+            max-width: 1200px;
+            padding: 40px 20px 65px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .resource-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 28px 18px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .resource-icon {
+            font-size: 52px;
+            margin-bottom: 16px;
+        }
+
+        .resource-card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .resource-card p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .resource-card a {
+            display: block;
+            text-decoration: none;
+            color: #fff;
+            background: var(--primary-dark);
+            padding: 11px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .resource-card a:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (max-width: 950px) {
+            .resources {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .resources {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html" class="active">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>PLACEMENT <span>PREPARATION</span></h1>
+            <p>Learn, practice and prepare yourself for your dream career.</p>
+        </section>
+
+        <section class="resources">
+
+            <div class="resource-card">
+                <div class="resource-icon">🧠</div>
+                <h2>AI / ML</h2>
+                <p>Foundations of machine learning, Python, and AI workflows.</p>
+                <a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">🌳</div>
+                <h2>Algorithm Basics</h2>
+                <p>Sorting, searching, recursion, and dynamic programming guides.</p>
+                <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">🏗️</div>
+                <h2>System Design</h2>
+                <p>Scalability, databases, caching, and architecture fundamentals.</p>
+                <a href="https://www.geeksforgeeks.org/system-design/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">🔐</div>
+                <h2>Cyber Security</h2>
+                <p>Networking basics, security concepts, and ethical hacking paths.</p>
+                <a href="https://www.cisco.com/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">📱</div>
+                <h2>Mobile Development</h2>
+                <p>Official guides for building modern Android applications.</p>
+                <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">💻</div>
+                <h2>Web Development</h2>
+                <p>MDN documentation for HTML, CSS, JavaScript, and Web APIs.</p>
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">☁️</div>
+                <h2>Cloud Computing</h2>
+                <p>Hands-on AWS training paths and cloud certification basics.</p>
+                <a href="https://aws.amazon.com/training/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">📊</div>
+                <h2>Data Structures</h2>
+                <p>Arrays, linked lists, trees, graphs, and interview practice.</p>
+                <a href="https://www.geeksforgeeks.org/data-structures/" target="_blank" rel="noopener noreferrer">Resource Link →</a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>The Devloopers</span> | YSM College, Ranchi</p>
+        <p>Code • Innovate • Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

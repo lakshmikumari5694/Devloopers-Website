@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | The Devloopers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 60px 20px 35px;
+            background: radial-gradient(circle at center, #153b60, #081426 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 44px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+        }
+
+        .contact-grid {
+            max-width: 1050px;
+            margin: 35px auto 65px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 28px;
+        }
+
+        .info-card,
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .info-card h2,
+        .form-card h2 {
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 18px;
+            margin-top: 3px;
+            width: 22px;
+            text-align: center;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .info-item span {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .social-row a {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-dark);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .social-row a:hover {
+            background: var(--primary-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 780px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>CONTACT <span>US</span></h1>
+            <p>Have a question, project idea, or want to collaborate? Reach out to The Devloopers!</p>
+        </section>
+
+        <section class="contact-grid">
+            <div class="info-card">
+                <h2>Get in Touch</h2>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Location</strong>
+                        <span>YSM College, Ranchi, Jharkhand</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <span>thedevloopers.ysm@example.com</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <strong>Club Hours</strong>
+                        <span>Mon – Sat, 10:00 AM – 4:00 PM</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <strong>Want to Join?</strong>
+                        <span><a href="join.html" style="color:var(--primary);text-decoration:none;">Submit a membership application →</a></span>
+                    </div>
+                </div>
+
+                <div class="social-row">
+                    <a href="contact.html" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="contact.html" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="contact.html" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2>Send a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="cName">Your Name</label>
+                        <input type="text" id="cName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="cEmail">Email Address</label>
+                        <input type="email" id="cEmail" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="cTopic">Subject</label>
+                        <select id="cTopic">
+                            <option value="General Enquiry">General Enquiry</option>
+                            <option value="Event Query">Event Query</option>
+                            <option value="Project Pitch">Project Pitch / Collaboration</option>
+                            <option value="Sponsorship">Sponsorship / Partnership</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cMessage">Message</label>
+                        <textarea id="cMessage" required placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width:100%;">Send Message →</button>
+                </form>
+                <div class="alert-success" id="contactSuccess">
+                    Thank you! Your message has been saved locally (demo mode). Connect a backend later to receive emails directly.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>The Devloopers</span> | YSM College, Ranchi</p>
+        <p>Code • Innovate • Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msgs = window.Devloopers.readJSON(window.Devloopers.STORAGE_KEYS.messages, []);
+            msgs.unshift({
+                name: document.getElementById('cName').value.trim(),
+                email: document.getElementById('cEmail').value.trim(),
+                topic: document.getElementById('cTopic').value,
+                message: document.getElementById('cMessage').value.trim(),
+                date: new Date().toISOString()
+            });
+            window.Devloopers.writeJSON(window.Devloopers.STORAGE_KEYS.messages, msgs);
+            e.target.reset();
+            document.getElementById('contactSuccess').classList.add('show');
+            window.Devloopers.showToast('Message submitted successfully!');
+        });
+    </script>
+</body>
+</html>

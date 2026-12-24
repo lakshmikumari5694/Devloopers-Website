@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Devloopers | Flagship &amp; Photo Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #080F2B;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 15px;
+            background:
+                linear-gradient(rgba(8,15,43,.68), rgba(8,15,43,.88)),
+                url("https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1500");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 48px);
+            color: #00E5FF;
+            margin-bottom: 12px;
+            text-shadow: 0 0 15px #00E5FF;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .flagship {
+            margin: 30px 4%;
+            padding: 26px;
+            background: #101F55;
+            border: 1px solid #8B35FF;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 0 18px rgba(139,53,255,.22);
+        }
+
+        .flag-content {
+            flex: 1;
+        }
+
+        .tag {
+            background: #8B35FF;
+            padding: 8px 18px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .flag-content h1 {
+            font-size: 36px;
+            color: #00E5FF;
+            margin-bottom: 10px;
+        }
+
+        .flag-content h3 {
+            color: #b99aff;
+            margin-bottom: 12px;
+        }
+
+        .flag-content p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        .details {
+            line-height: 1.7;
+            color: #00E5FF;
+            margin-bottom: 16px;
+        }
+
+        .flag-image {
+            flex: 1.4;
+        }
+
+        .flag-image img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #00E5FF;
+        }
+
+        .showcase-btn {
+            display: inline-block;
+            background: #8B35FF;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            text-decoration: none;
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+        }
+
+        .showcase-btn:hover {
+            background: #00E5FF;
+            color: #080F2B;
+            box-shadow: 0 0 15px #00E5FF;
+        }
+
+        .section {
+            padding: 32px 4%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            color: #00E5FF;
+            display: inline-block;
+            border-bottom: 2px solid #8B35FF;
+            padding-bottom: 10px;
+        }
+
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .event-card {
+            background: #101F55;
+            border: 1px solid #8B35FF;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(139, 53, 255, 0.65);
+        }
+
+        .event-card img {
+            width: 100px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .date {
+            background: #8B35FF;
+            padding: 8px;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.4;
+            font-weight: bold;
+            font-size: 13px;
+            height: fit-content;
+            flex-shrink: 0;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-info h3 {
+            color: #00E5FF;
+            margin: 2px 0 8px;
+            font-size: 17px;
+        }
+
+        .event-info p {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+
+        .event-info small {
+            color: #b8c9ff;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #101F55;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.04);
+            border-color: #00E5FF;
+        }
+
+        .past-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .past-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #101F55;
+            border: 1px solid #8B35FF;
+            border-radius: 12px;
+            transition: box-shadow 0.3s;
+        }
+
+        .past-card:hover {
+            box-shadow: 0 0 12px #00E5FF;
+        }
+
+        .past-card img {
+            width: 88px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .past-card h3 {
+            color: #00E5FF;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .past-card p {
+            font-size: 12px;
+            color: #d2d9ff;
+        }
+
+        @media (max-width: 1050px) {
+            .event-container,
+            .past-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .flagship {
+                flex-direction: column;
+            }
+            .flag-image img {
+                height: 200px;
+            }
+            .event-container,
+            .past-container {
+                grid-template-columns: 1fr;
+            }
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Our Events Showcase</h1>
+            <p>Explore our Flagship Event, Upcoming Events, Gallery &amp; Past Memories</p>
+            <a href="events.html" class="showcase-btn">← Filter All Events</a>
+        </section>
+
+        <!-- FLAGSHIP EVENT -->
+        <section class="flagship">
+            <div class="flag-content">
+                <span class="tag">★ Flagship Event</span>
+                <h1>TechNova 2.0</h1>
+                <h3>Innovate • Learn • Grow</h3>
+                <p>
+                    Our biggest technical fest of the year, featuring coding competitions,
+                    tech talks, workshops and exciting activities.
+                </p>
+                <div class="details">
+                    📅 15 March 2027 | 10:00 AM<br>
+                    📍 Main Auditorium
+                </div>
+                <button class="showcase-btn quick-register" data-event="TechNova 2.0">Register Now →</button>
+            </div>
+            <div class="flag-image">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000" alt="TechNova 2.0 Event">
+            </div>
+        </section>
+
+        <!-- UPCOMING EVENTS (Sorted Soonest First) -->
+        <section class="section" id="events">
+            <div class="section-title">
+                <h2>✦ Upcoming Events</h2>
+            </div>
+
+            <div class="event-container">
+                <div class="event-card" data-date="2026-12-25">
+                    <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=500" alt="Tech Talk Series">
+                    <div class="date">25<br>Dec<br>2026</div>
+                    <div class="event-info">
+                        <h3>Tech Talk Series</h3>
+                        <p>Expert session on the Future of AI.</p>
+                        <small>📍 Seminar Hall | 11:00 AM</small>
+                        <button class="showcase-btn quick-register" data-event="Tech Talk Series">Register Now</button>
+                    </div>
+                </div>
+
+                <div class="event-card" data-date="2026-12-30">
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500" alt="Robo Fiesta">
+                    <div class="date">30<br>Dec<br>2026</div>
+                    <div class="event-info">
+                        <h3>Robo Fiesta</h3>
+                        <p>Robotics event for young innovators.</p>
+                        <small>📍 Open Arena | 9:00 AM</small>
+                        <button class="showcase-btn quick-register" data-event="Robo Fiesta">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT GALLERY -->
+        <section class="section" id="gallery">
+            <div class="section-title">
+                <h2>✦ Event Gallery</h2>
+            </div>
+
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600" alt="Event crowd">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600" alt="Conference audience">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600" alt="Keynote session">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="Celebration">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Coding session">
+            </div>
+        </section>
+
+        <!-- PAST EVENTS (Sorted Most Recent First) -->
+        <section class="section" style="padding-bottom:60px;">
+            <div class="section-title">
+                <h2>✦ Past Events</h2>
+            </div>
+
+            <div class="past-container">
+                <div class="past-card" data-date="2026-12-20">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" alt="CodeSprint 2026">
+                    <div>
+                        <h3>CodeSprint 2026</h3>
+                        <p>📅 20 Dec 2026</p>
+                    </div>
+                </div>
+
+                <div class="past-card" data-date="2025-11-10">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400" alt="TechFest 1.0">
+                    <div>
+                        <h3>TechFest 1.0</h3>
+                        <p>📅 10 Nov 2025</p>
+                    </div>
+                </div>
+
+                <div class="past-card" data-date="2025-10-05">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" alt="WebX 2025">
+                    <div>
+                        <h3>WebX 2025</h3>
+                        <p>📅 5 Oct 2025</p>
+                    </div>
+                </div>
+
+                <div class="past-card" data-date="2025-09-12">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400" alt="Hackathon 2025">
+                    <div>
+                        <h3>Hackathon 2025</h3>
+                        <p>📅 12 Sep 2025</p>
+                    </div>
+                </div>
+
+                <div class="past-card" data-date="2025-08-08">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400" alt="Coding Carnival">
+                    <div>
+                        <h3>Coding Carnival</h3>
+                        <p>📅 8 Aug 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="event-showcase.html">Gallery</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>The Devloopers</span> | YSM College, Ranchi</p>
+        <p>Code • Create • Collaborate</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function syncQuickButtons() {
+            document.querySelectorAll('.quick-register').forEach(btn => {
+                if (window.Devloopers.isRegistered(btn.dataset.event)) {
+                    btn.textContent = 'Registered ✓';
+                    btn.style.background = '#15803d';
+                    btn.disabled = true;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            document.querySelectorAll('.event-card[data-date]').forEach(card => {
+                const [y, m, d] = card.dataset.date.split('-').map(Number);
+                if (new Date(y, m - 1, d) < today) {
+                    const btn = card.querySelector('.quick-register');
+                    if (btn) {
+                        btn.textContent = 'Event Ended';
+                        btn.disabled = true;
+                        btn.style.background = '#334155';
+                        btn.style.cursor = 'default';
+                    }
+                }
+            });
+            syncQuickButtons();
+            document.querySelectorAll('.quick-register').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.disabled) return;
+                    const eventName = btn.dataset.event;
+                    const member = window.Devloopers.getMember();
+                    window.Devloopers.addRegistration({
+                        event: eventName,
+                        name: member.name,
+                        email: member.email,
+                        branch: member.role,
+                        date: new Date().toLocaleDateString()
+                    });
+                    syncQuickButtons();
+                    window.Devloopers.showToast('Registered for ' + eventName + '! Check Dashboard.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

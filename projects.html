@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects &amp; Initiatives | The Devloopers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 60px 20px 35px;
+            background: radial-gradient(circle at center, #153b60, #081426 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .initiative-list {
+            max-width: 1100px;
+            margin: 35px auto 65px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .initiative-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            scroll-margin-top: 90px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .initiative-card:hover,
+        .initiative-card:target {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.2);
+        }
+
+        .initiative-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .initiative-icon {
+            font-size: 40px;
+        }
+
+        .status-badge {
+            font-size: 12px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #164e73;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .initiative-card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .initiative-card p {
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 16px;
+            font-size: 15px;
+            flex: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tags span {
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .initiative-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 780px) {
+            .initiative-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-logo">&lt;/&gt; THE DEVLOOPERS</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="nav-cta">Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>PROJECTS &amp; <span>INITIATIVES</span></h1>
+            <p>Explore the 6 core programs built by The Devloopers to help students learn, build, compete, and collaborate.</p>
+        </section>
+
+        <section class="initiative-list">
+
+            <article class="initiative-card" id="devboot">
+                <div class="initiative-top">
+                    <div class="initiative-icon">💻</div>
+                    <span class="status-badge">Beginner Friendly</span>
+                </div>
+                <h2>DEVBOOT</h2>
+                <p>Where beginners transform into developers. Structured weekend bootcamps covering HTML, CSS, JavaScript, Git, and problem solving with live mentor support.</p>
+                <div class="tags">
+                    <span>HTML/CSS</span><span>JavaScript</span><span>Git</span><span>Hands-on</span>
+                </div>
+                <div class="initiative-actions">
+                    <a href="join.html" class="btn">Join Track →</a>
+                    <a href="events.html" class="btn btn-outline">Upcoming Sessions</a>
+                </div>
+            </article>
+
+            <article class="initiative-card" id="stack-matrix">
+                <div class="initiative-top">
+                    <div class="initiative-icon">📚</div>
+                    <span class="status-badge">Learning Hub</span>
+                </div>
+                <h2>THE STACK MATRIX</h2>
+                <p>Explore, learn, and build your technical skills across Web Development, AI/ML, Cybersecurity, Mobile Dev, Cloud Computing, and Data Structures.</p>
+                <div class="tags">
+                    <span>Web Dev</span><span>AI/ML</span><span>Cloud</span><span>DSA</span>
+                </div>
+                <div class="initiative-actions">
+                    <a href="placements.html" class="btn">Open Resources →</a>
+                </div>
+            </article>
+
+            <article class="initiative-card" id="code-clash">
+                <div class="initiative-top">
+                    <div class="initiative-icon">⌨️</div>
+                    <span class="status-badge">Competitive</span>
+                </div>
+                <h2>CODE CLASH</h2>
+                <p>Challenge your coding skills in timed algorithmic battles, debugging rounds, and quiz competitions. Earn club points, badges, and exciting rewards.</p>
+                <div class="tags">
+                    <span>DSA</span><span>Speed Coding</span><span>Leaderboard</span>
+                </div>
+                <div class="initiative-actions">
+                    <a href="events.html" class="btn">Register Now →</a>
+                </div>
+            </article>
+
+            <article class="initiative-card" id="launchpad">
+                <div class="initiative-top">
+                    <div class="initiative-icon">🚀</div>
+                    <span class="status-badge">Build &amp; Ship</span>
+                </div>
+                <h2>PROJECT LAUNCHPAD</h2>
+                <p>Turning innovative ideas into reality. Form a squad, pitch your concept, get architecture feedback from seniors, and ship real-world college projects.</p>
+                <div class="tags">
+                    <span>Full Stack</span><span>Team Projects</span><span>Deployment</span>
+                </div>
+                <div class="initiative-actions">
+                    <a href="contact.html" class="btn">Pitch an Idea →</a>
+                </div>
+            </article>
+
+            <article class="initiative-card" id="mastermind">
+                <div class="initiative-top">
+                    <div class="initiative-icon">👥</div>
+                    <span class="status-badge">Community</span>
+                </div>
+                <h2>MASTERMIND SPOTLIGHT</h2>
+                <p>Ideas, discussions, and growth. Interactive tech talks, alumni Q&amp;As, resume reviews, and peer mentorship sessions designed to boost confidence and clarity.</p>
+                <div class="tags">
+                    <span>Tech Talks</span><span>Mentorship</span><span>Career Prep</span>
+                </div>
+                <div class="initiative-actions">
+                    <a href="members.html" class="btn">Meet Mentors →</a>
+                </div>
+            </article>
+
+            <article class="initiative-card" id="open-source">
+                <div class="initiative-top">
+                    <div class="initiative-icon">🌐</div>
+                    <span class="status-badge">Open Source</span>
+                </div>
+                <h2>OPEN SOURCE GRID</h2>
+                <p>Collaborate, contribute, and create impact. Learn pull requests, code reviews, issue tracking, and contribute to club-maintained open-source repositories.</p>
+                <div class="tags">
+                    <span>GitHub</span><span>Collaboration</span><span>PRs</span>
+                </div>
+                <div class="initiative-actions">
+                    <a href="join.html" class="btn">Start Contributing →</a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="placements.html">Placements</a>
+            <a href="members.html">Team</a>
+            <a href="journey.html">Journey</a>
+            <a href="contact.html">Contact</a>
+            <a href="join.html">Join Club</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <p>© 2026 <span>The Devloopers</span> | YSM College, Ranchi</p>
+        <p>Code • Innovate • Grow</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
